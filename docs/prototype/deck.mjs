@@ -4,7 +4,7 @@ import fs from 'fs';
 
 const D = '/home/user/workspace/pv/proto/';
 const C = { ink: '1E1E1E', bg: 'F3F8FD', deep: '1F6FB2', brand: '76BCF3', ice: 'C7E4F8', mut: '5F6B75', line: 'D9E3EC', white: 'FFFFFF' };
-const HF = 'Montserrat', BF = 'Lato';
+const HF = 'Arial', BF = 'Arial';
 
 const logoWhite = 'image/png;base64,' + (await sharp(fs.readFileSync(D + 'logo-white.svg')).resize({ width: 800 }).png().toBuffer()).toString('base64');
 const logoColor = 'image/png;base64,' + (await sharp(fs.readFileSync(D + 'logo-full.svg')).resize({ width: 800 }).png().toBuffer()).toString('base64');
@@ -21,7 +21,7 @@ function base(sl, { dark = false } = {}) {
   if (pageNo > 1) sl.addText(String(pageNo), { x: 9.2, y: 5.25, w: 0.4, h: 0.25, fontFace: BF, fontSize: 9, color: dark ? 'AAB4BD' : C.mut, align: 'right', margin: 0 });
 }
 function title(sl, t, { dark = false, kicker } = {}) {
-  if (kicker) sl.addText(kicker.toUpperCase(), { x: 0.45, y: 0.28, w: 8, h: 0.25, fontFace: HF, fontSize: 10, bold: true, color: C.deep, charSpacing: 2, margin: 0 });
+  if (kicker) sl.addText(kicker.toUpperCase(), { x: 0.45, y: 0.28, w: 8, h: 0.25, fontFace: HF, fontSize: 10, bold: true, color: C.deep, margin: 0 });
   sl.addText(t, { x: 0.45, y: kicker ? 0.52 : 0.35, w: 9.1, h: 0.8, fontFace: HF, fontSize: 22, bold: true, color: dark ? C.white : C.ink, margin: 0, valign: 'top', fit: 'none' });
 }
 function demoNote(sl) {
