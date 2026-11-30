@@ -1,0 +1,169 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F3F8FD;--ink:#1E1E1E;--mut:#6B7680;--line:#E2EAF1;--brand:#76BCF3;--ice:#C7E4F8;--deep:#1F6FB2;
+--new:#1F6FB2;--cook:#D9822B;--road:#3E9BE0;--done:#2E9D6A;--late:#D64545}
+body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;-webkit-font-smoothing:antialiased}
+.app{display:flex;width:1440px;height:900px;overflow:hidden;position:relative}
+.side{width:232px;background:#fff;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.side .lg{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.side .lg svg{width:46px;height:26px}
+.side .lg b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.side .lg small{display:block;font-size:11px;color:var(--mut);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;font-weight:500;color:#3a434b;font-size:14px}
+.nav svg{flex-shrink:0}
+.nav.on{background:var(--ink);color:#fff}
+.nav .bd{margin-left:auto;background:var(--brand);color:var(--ink);font-size:11px;font-weight:700;padding:2px 7px}
+.nav.on .bd{background:var(--brand)}
+.side .sp{flex:1}
+.who{border-top:1px solid var(--line);padding:14px 8px 0;display:flex;gap:10px;align-items:center}
+.av{width:34px;height:34px;background:var(--ice);display:grid;place-items:center;font-weight:700;color:var(--deep);flex-shrink:0}
+.who b{display:block;font-size:13px}.who small{color:var(--mut);font-size:12px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:16px}
+.top h1{font-family:'Playfair Display',serif;font-weight:500;font-size:26px;letter-spacing:-.01em}
+.top .dt{color:var(--mut);font-size:13px;margin-left:4px}
+.top .r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.inp{border:1px solid var(--line);height:38px;padding:0 12px;display:flex;align-items:center;color:#98a2ab;width:260px;font-size:13px;background:#fbfdff}
+.btn{height:38px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;border:1px solid var(--ink);background:#fff;white-space:nowrap}
+.btn.pr{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.br{background:var(--brand);border-color:var(--brand);color:var(--ink)}
+.btn.gh{border-color:var(--line)}
+.btn.sm{height:30px;padding:0 11px;font-size:12px}
+.tg{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#3a434b;font-weight:500}
+.sw{width:34px;height:20px;background:var(--deep);position:relative;display:inline-block}
+.sw:after{content:'';position:absolute;right:3px;top:3px;width:14px;height:14px;background:#fff}
+.sw.off{background:#cfd8e0}.sw.off:after{right:auto;left:3px}
+.body{padding:22px 28px;flex:1;overflow:hidden}
+.strip{display:flex;gap:12px;margin-bottom:18px}
+.kp{background:#fff;border:1px solid var(--line);padding:12px 16px;flex:1;display:flex;align-items:center;gap:12px}
+.kp .n{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.kp .l{font-size:12px;color:var(--mut);line-height:1.3}
+.dot{width:9px;height:9px;display:inline-block;flex-shrink:0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:calc(100% - 82px)}
+.col{background:#EAF2F9;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.col h3{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;padding:2px 2px 4px}
+.col h3 span.c{margin-left:auto;color:var(--mut);font-weight:600}
+.card{background:#fff;padding:12px 13px;box-shadow:0 1px 0 rgba(30,30,30,.05),0 6px 16px -10px rgba(31,111,178,.25);display:flex;flex-direction:column;gap:7px;border:1px solid transparent}
+.card.hot{border-color:var(--deep);box-shadow:0 0 0 3px rgba(31,111,178,.12)}
+.card .h{display:flex;align-items:center;gap:8px}
+.card .h b{font-size:15px}
+.card .t{margin-left:auto;font-size:12px;font-weight:600;padding:2px 7px;background:#EEF3F8;color:#3a434b}
+.card .t.lt{background:#FBE7E7;color:var(--late)}
+.card .t.ok{background:#E4F3EC;color:var(--done)}
+.card .a{font-size:13px;color:#3a434b}
+.card .i{font-size:12px;color:var(--mut);line-height:1.4}
+.card .f{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.card .f .s{font-weight:700;font-size:14px}
+.card .f .p{font-size:12px;color:var(--mut)}
+.card .f .btn{margin-left:auto}
+.chip{font-size:11px;font-weight:600;padding:2px 7px;background:var(--ice);color:var(--deep);text-transform:uppercase;letter-spacing:.04em}
+.chip.dk{background:var(--ink);color:#fff}
+.cr{display:flex;align-items:center;gap:6px;font-size:12px;color:#3a434b}
+.cr .av{width:20px;height:20px;font-size:10px}
+.prog{height:4px;background:#EEF3F8;position:relative}.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--cook)}
+/* drawer */
+.shade{position:absolute;inset:0;background:rgba(30,30,30,.32)}
+.drawer{position:absolute;right:0;top:0;bottom:0;width:560px;background:#fff;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px rgba(0,0,0,.3)}
+.dh{padding:22px 28px 18px;border-bottom:1px solid var(--line)}
+.dh .row{display:flex;align-items:center;gap:10px}
+.dh h2{font-family:'Playfair Display',serif;font-weight:500;font-size:30px}
+.steps{display:flex;margin-top:16px}
+.steps div{flex:1;font-size:12px;font-weight:600;color:var(--mut);padding-top:9px;border-top:3px solid var(--line)}
+.steps div.on{border-color:var(--deep);color:var(--ink)}
+.steps div.cur{border-color:var(--cook);color:var(--ink)}
+.db{padding:18px 28px;display:flex;flex-direction:column;gap:16px;flex:1;overflow:hidden}
+.sec h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:8px;font-weight:600}
+.box{border:1px solid var(--line);padding:12px 14px}
+.li{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.li span:last-child{font-weight:600}
+.li.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:10px;font-size:16px}
+.cour{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cour div{border:1px solid var(--line);padding:9px 10px;font-size:13px}
+.cour div b{display:block}
+.cour div small{color:var(--mut);font-size:12px}
+.cour div.sel{border-color:var(--deep);background:#EEF5FC}
+.df{padding:16px 28px;border-top:1px solid var(--line);display:flex;gap:10px}
+.df .btn{height:44px;font-size:14px}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:15px 12px;border-bottom:1px solid var(--line)}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums}
+.thumb{width:40px;height:40px;object-fit:cover;vertical-align:middle;margin-right:10px;background:#eef}
+.panel{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.panel h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.panel h3 .r{margin-left:auto;font-size:12px;color:var(--mut);font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);padding:16px 18px}
+.kpi .l{font-size:12px;color:var(--mut);font-weight:500}
+.kpi .n{font-size:30px;font-weight:600;letter-spacing:-.025em;margin:6px 0 4px}
+.kpi .d{font-size:12px;font-weight:600;color:var(--done)}
+.kpi .d.bad{color:var(--late)}
+.kpi.dk{background:var(--ink);color:#fff;border-color:var(--ink)}.kpi.dk .l{color:#aab4bd}.kpi.dk .d{color:var(--brand)}
+.seg{display:flex;border:1px solid var(--line);background:#fff}
+.seg span{padding:8px 14px;font-size:13px;font-weight:500;color:#3a434b}
+.seg span.on{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+.body.fill{display:flex;flex-direction:column}.body.fill>.g3{flex:1}.g3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;margin:10px 0}
+.bar .bl{width:140px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt{flex:1;height:10px;background:#EEF3F8;position:relative}
+.bar .bt i{position:absolute;left:0;top:0;bottom:0;background:var(--brand)}
+.bar .bv{width:62px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:16px;font-size:12px;color:var(--mut)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+/* mobile */
+.phone{width:390px;height:844px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.mtop{background:#fff;padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.mtop .row{display:flex;align-items:center;gap:10px}
+.mtop svg{width:40px;height:22px}
+.mtop h1{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.shift{margin-top:14px;background:var(--ink);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.shift b{font-size:14px}.shift small{color:#aab4bd;font-size:12px;display:block}
+.mb{padding:14px 16px;display:flex;flex-direction:column;gap:12px;flex:1;overflow:hidden}
+.mcard{background:#fff;padding:14px;box-shadow:0 6px 16px -10px rgba(31,111,178,.3);display:flex;flex-direction:column;gap:8px}
+.mcard.hot{outline:2px solid var(--deep)}
+.mcard .h{display:flex;align-items:center;gap:8px}.mcard .h b{font-size:16px}
+.mcard .ad{font-size:15px;font-weight:600}
+.mcard .mt{font-size:13px;color:var(--mut)}
+.mbtn{height:50px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;border:1px solid var(--ink);background:#fff;gap:8px}
+.mbtn.pr{background:var(--deep);color:#fff;border-color:var(--deep)}
+.mbtn.br{background:var(--brand);border-color:var(--brand)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs{display:flex;background:#fff;border-top:1px solid var(--line);height:64px}
+.tabs div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;color:var(--mut)}
+.tabs div svg{width:22px;height:22px}
+.tabs div.on{color:var(--deep)}
+.map{height:300px;position:relative;background:#E7EFF6;overflow:hidden}
+.pay{background:var(--ice);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.pay b{font-size:20px}
+ body{width:1440px;height:900px}</style></head><body><div class="app"><aside class="side"><div class="lg"><svg viewBox="1293 405 311 170" xmlns="http://www.w3.org/2000/svg"><path d="M 1454.44 408.25 C 1448.46 409.18 1442.47 410.30 1436.51 411.60 C 1435.19 411.92 1433.87 412.20 1432.53 412.46 C 1425.63 414.07 1418.80 415.92 1412.09 418.00 C 1432.47 420.03 1452.65 427.12 1469.92 437.17 Z M 1401.46 423.00 C 1400.83 423.00 1400.21 423.00 1399.58 423.01 C 1362.46 435.93 1331.99 455.27 1314.83 476.80 C 1297.67 498.33 1295.22 520.29 1308.02 537.89 C 1316.21 549.14 1330.30 558.12 1348.97 564.00 L 1383.96 462.60 C 1391.67 462.86 1402.14 466.47 1416.25 474.96 C 1418.64 477.74 1419.53 481.68 1420.28 485.73 C 1422.10 484.28 1423.75 482.45 1424.83 479.21 L 1449.40 488.20 C 1444.21 473.42 1449.56 465.87 1457.69 461.01 C 1460.08 459.59 1461.48 462.11 1459.21 463.63 C 1447.94 471.21 1451.19 480.10 1453.33 489.35 C 1469.74 490.93 1486.36 496.24 1502.29 489.80 C 1478.94 483.99 1479.64 482.61 1503.33 485.46 C 1495.91 466.09 1480.67 450.87 1462.62 440.31 C 1443.42 429.08 1421.05 423.11 1401.46 423.00 Z M 1479.97 463.12 C 1480.55 463.10 1481.12 463.20 1481.66 463.39 C 1481.83 463.46 1482.00 463.53 1482.17 463.62 C 1482.32 463.69 1482.46 463.77 1482.60 463.86 C 1483.57 464.48 1484.32 465.46 1484.62 466.66 C 1485.26 469.18 1483.75 471.74 1481.23 472.37 C 1478.71 473.01 1476.16 471.49 1475.51 468.97 C 1474.87 466.45 1476.39 463.90 1478.91 463.26 C 1479.26 463.17 1479.62 463.12 1479.97 463.12 Z M 1479.97 463.12 " fill="#76BCF3"/><path d="M 1570.85 424.61 C 1551.93 413.23 1524.39 407.03 1492.64 407 C 1508.41 414.68 1519.53 424.14 1525.99 435.38 C 1534.69 450.21 1535.56 467.70 1528.61 487.83 L 1528.25 488.87 C 1521.48 508.49 1510.07 521.26 1494.02 527.20 C 1478.14 533.19 1458.46 532.16 1434.99 524.08 L 1414.91 517.18 L 1396.16 571.52 C 1428.57 572.70 1464.23 567.16 1496.98 555.84 C 1534.26 542.96 1564.91 523.60 1582.19 502.01 C 1599.47 480.43 1601.96 458.40 1589.12 440.75 C 1584.71 434.69 1578.56 429.25 1570.85 424.61 Z M 1570.85 424.61 " fill="#2b2e31"/></svg><div><b>Povalchuk</b><small>Власник</small></div></div>
+  <div class="nav on"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>Огляд</div><div class="nav "><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>Продажі</div><div class="nav "><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pizza"><path d="M15 11h.01"></path><path d="M11 15h.01"></path><path d="M16 16h.01"></path><path d="m2 16 20 6-6-20A20 20 0 0 0 2 16"></path><path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"></path></svg>Меню і ціни</div><div class="nav "><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bike"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>Кур'єри</div><div class="nav "><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Клієнти</div><div class="nav "><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-id-card"><path d="M16 10h2"></path><path d="M16 14h2"></path><path d="M6.17 15a3 3 0 0 1 5.66 0"></path><circle cx="9" cy="11" r="2"></circle><rect x="2" y="5" width="20" height="14" rx="2"></rect></svg>Працівники</div><div class="nav "><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>Налаштування</div>
+  <div class="sp"></div>
+  <div class="who"><div class="av">ПВ</div><div><b>Повальчук</b><small>Власник</small></div></div></aside><div class="main">
+<div class="top"><h1>Огляд</h1><span class="dt">1 – 30 листопада 2026 · порівняння з жовтнем</span>
+<div class="r"><div class="seg"><span>Сьогодні</span><span>Тиждень</span><span class="on">Місяць</span><span>Свій період</span></div><span class="btn gh">Експорт у Excel</span></div></div>
+<div class="body fill" style="padding-top:18px">
+<div class="kpis">
+<div class="kpi dk"><div class="l">Виручка</div><div class="n">468 940 грн</div><div class="d">+11,8% до жовтня</div></div>
+<div class="kpi"><div class="l">Замовлень</div><div class="n">1 486</div><div class="d">+9,2%</div></div>
+<div class="kpi"><div class="l">Середній чек</div><div class="n">316 грн</div><div class="d">+2,4%</div></div>
+<div class="kpi"><div class="l">Середній час доставки</div><div class="n">41 хв</div><div class="d bad">+3 хв</div></div>
+<div class="kpi"><div class="l">Нові клієнти</div><div class="n">312</div><div class="d">повторні 46%</div></div>
+</div>
+<div class="g2">
+<div class="panel"><h3>Виручка по днях<span class="r leg"><span><span class="dot" style="background:#76BCF3"></span>листопад</span><span><span style="width:16px;border-top:2px dashed #1E1E1E;display:inline-block"></span>жовтень</span></span></h3><svg width="760" height="290" xmlns="http://www.w3.org/2000/svg" font-family="Inter Tight" font-size="11" fill="#6B7680"><line x1="40" x2="750" y1="264" y2="264" stroke="#E2EAF1"/><text x="32" y="268" text-anchor="end">0 тис</text><line x1="40" x2="750" y1="200.5" y2="200.5" stroke="#E2EAF1"/><text x="32" y="204.5" text-anchor="end">6 тис</text><line x1="40" x2="750" y1="137" y2="137" stroke="#E2EAF1"/><text x="32" y="141" text-anchor="end">12 тис</text><line x1="40" x2="750" y1="73.5" y2="73.5" stroke="#E2EAF1"/><text x="32" y="77.5" text-anchor="end">18 тис</text><line x1="40" x2="750" y1="10" y2="10" stroke="#E2EAF1"/><text x="32" y="14" text-anchor="end">24 тис</text><rect x="43" y="145.4666666666667" width="17.666666666666668" height="118.53333333333332" fill="#76BCF3"/><text x="51.833333333333336" y="284" text-anchor="middle">1 лис</text><rect x="66.66666666666667" y="128.53333333333333" width="17.666666666666668" height="135.46666666666667" fill="#76BCF3"/><rect x="90.33333333333334" y="148.64166666666665" width="17.666666666666668" height="115.35833333333333" fill="#76BCF3"/><rect x="114" y="121.125" width="17.666666666666668" height="142.875" fill="#76BCF3"/><rect x="137.66666666666669" y="86.20000000000002" width="17.666666666666668" height="177.79999999999998" fill="#76BCF3"/><rect x="161.33333333333334" y="58.683333333333366" width="17.666666666666668" height="205.31666666666663" fill="#76BCF3"/><text x="170.16666666666669" y="284" text-anchor="middle">6 лис</text><rect x="185" y="74.55833333333337" width="17.666666666666668" height="189.44166666666663" fill="#76BCF3"/><rect x="208.66666666666669" y="141.23333333333335" width="17.666666666666668" height="122.76666666666667" fill="#76BCF3"/><rect x="232.33333333333334" y="135.94166666666666" width="17.666666666666668" height="128.05833333333334" fill="#76BCF3"/><rect x="256" y="143.35000000000002" width="17.666666666666668" height="120.64999999999999" fill="#76BCF3"/><rect x="279.6666666666667" y="113.71666666666667" width="17.666666666666668" height="150.28333333333333" fill="#76BCF3"/><text x="288.5" y="284" text-anchor="middle">11 лис</text><rect x="303.33333333333337" y="77.73333333333332" width="17.666666666666668" height="186.26666666666668" fill="#76BCF3"/><rect x="327" y="49.15833333333333" width="17.666666666666668" height="214.84166666666667" fill="#76BCF3"/><rect x="350.6666666666667" y="69.26666666666668" width="17.666666666666668" height="194.73333333333332" fill="#76BCF3"/><rect x="374.33333333333337" y="137" width="17.666666666666668" height="127" fill="#76BCF3"/><rect x="398" y="127.475" width="17.666666666666668" height="136.525" fill="#76BCF3"/><text x="406.8333333333333" y="284" text-anchor="middle">16 лис</text><rect x="421.6666666666667" y="123.24166666666665" width="17.666666666666668" height="140.75833333333335" fill="#76BCF3"/><rect x="445.33333333333337" y="107.36666666666665" width="17.666666666666668" height="156.63333333333335" fill="#76BCF3"/><rect x="469" y="72.44166666666663" width="17.666666666666668" height="191.55833333333337" fill="#76BCF3"/><rect x="492.6666666666667" y="39.633333333333326" width="17.666666666666668" height="224.36666666666667" fill="#76BCF3"/><rect x="516.3333333333334" y="56.566666666666634" width="17.666666666666668" height="207.43333333333337" fill="#76BCF3"/><text x="525.1666666666667" y="284" text-anchor="middle">21 лис</text><rect x="540" y="129.59166666666667" width="17.666666666666668" height="134.40833333333333" fill="#76BCF3"/><rect x="563.6666666666667" y="120.06666666666666" width="17.666666666666668" height="143.93333333333334" fill="#76BCF3"/><rect x="587.3333333333334" y="134.88333333333335" width="17.666666666666668" height="129.11666666666665" fill="#76BCF3"/><rect x="611" y="104.19166666666666" width="17.666666666666668" height="159.80833333333334" fill="#76BCF3"/><rect x="634.6666666666667" y="63.97500000000002" width="17.666666666666668" height="200.02499999999998" fill="#76BCF3"/><text x="643.5000000000001" y="284" text-anchor="middle">26 лис</text><rect x="658.3333333333334" y="26.933333333333366" width="17.666666666666668" height="237.06666666666663" fill="#76BCF3"/><rect x="682" y="51.27499999999998" width="17.666666666666668" height="212.72500000000002" fill="#76BCF3"/><rect x="705.6666666666667" y="122.18333333333334" width="17.666666666666668" height="141.81666666666666" fill="#76BCF3"/><rect x="729.3333333333334" y="114.775" width="17.666666666666668" height="149.225" fill="#1F6FB2"/><polyline fill="none" stroke="#1E1E1E" stroke-width="1.6" stroke-dasharray="4 3" points="51.833333333333336,162.39999999999998 75.5,138.05833333333334 99.16666666666667,160.2833333333333 122.83333333333333,140.175 146.50000000000003,96.78333333333333 170.16666666666669,76.67499999999998 193.83333333333334,96.78333333333333 217.50000000000003,147.58333333333331 241.16666666666669,146.52499999999998 264.8333333333333,157.10833333333335 288.5,134.88333333333335 312.1666666666667,90.43333333333337 335.8333333333333,70.32500000000002 359.5,94.66666666666666 383.1666666666667,144.4083333333333 406.8333333333333,140.175 430.5,140.175 454.1666666666667,114.775 477.8333333333333,87.25833333333333 501.5,63.97500000000002 525.1666666666667,85.14166666666668 548.8333333333334,139.11666666666667 572.5000000000001,134.88333333333335 596.1666666666667,151.81666666666666 619.8333333333334,113.71666666666667 643.5000000000001,81.96666666666667 667.1666666666667,55.508333333333326 690.8333333333334,61.85833333333332 714.5000000000001,133.825 738.1666666666667,131.70833333333334"/></svg></div>
+<div class="panel"><h3>Звідки замовлення</h3><div style="display:flex;align-items:center;gap:18px"><svg width="170" height="170" viewBox="0 0 170 170"><path d="M85,15 A70,70 0 1 1 31.064073005694745,129.61967928240827 L48.01536434676211,115.5963515079371 A48,48 0 1 0 85,37 Z" fill="#1F6FB2"/><path d="M31.064073005694745,129.61967928240827 A70,70 0 0 1 51.27724281287998,23.658532396929516 L61.875823643117705,42.937279357894525 A48,48 0 0 0 48.01536434676211,115.5963515079371 Z" fill="#76BCF3"/><path d="M51.27724281287998,23.658532396929516 A70,70 0 0 1 85.00000000000004,15 L85.00000000000003,37 A48,48 0 0 0 61.875823643117705,42.937279357894525 Z" fill="#1E1E1E"/><text x="85" y="82" text-anchor="middle" font-family="Inter Tight" font-size="22" font-weight="600" fill="#1E1E1E">1 486</text><text x="85" y="100" text-anchor="middle" font-family="Inter Tight" font-size="11" fill="#6B7680">замовлень</text></svg>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:13px">
+<div><span class="dot" style="background:#1F6FB2"></span> <b>Сайт</b><div style="color:var(--mut)">951 · 64%</div></div>
+<div><span class="dot" style="background:#76BCF3"></span> <b>Телефон</b><div style="color:var(--mut)">416 · 28%</div></div>
+<div><span class="dot" style="background:#1E1E1E"></span> <b>Самовивіз</b><div style="color:var(--mut)">119 · 8%</div></div></div></div></div>
+</div>
+<div class="g3">
+<div class="panel"><h3>Топ позицій<span class="r">шт за місяць</span></h3><div class="bar"><span class="bl">Пепероні</span><span class="bt"><i style="width:100%"></i></span><span class="bv">412</span></div><div class="bar"><span class="bl">Маргарита</span><span class="bt"><i style="width:86%"></i></span><span class="bv">356</span></div><div class="bar"><span class="bl">Морська</span><span class="bt"><i style="width:69%"></i></span><span class="bv">284</span></div><div class="bar"><span class="bl">Чотири сири</span><span class="bt"><i style="width:58%"></i></span><span class="bv">241</span></div><div class="bar"><span class="bl">Барбекю</span><span class="bt"><i style="width:48%"></i></span><span class="bv">198</span></div></div>
+<div class="panel"><h3>Пікові години<span class="r">середнє замовлень</span></h3><svg width="320" height="210" font-family="Inter Tight" font-size="11" fill="#6B7680"><rect x="3" y="176.71428571428572" width="17.846153846153847" height="13.285714285714286" fill="#C7E4F8"/><text x="11.923076923076923" y="206" text-anchor="middle">10:00</text><rect x="26.846153846153847" y="163.42857142857142" width="17.846153846153847" height="26.571428571428573" fill="#C7E4F8"/><rect x="50.69230769230769" y="130.21428571428572" width="17.846153846153847" height="59.785714285714285" fill="#C7E4F8"/><text x="59.61538461538461" y="206" text-anchor="middle">12:00</text><rect x="74.53846153846155" y="97" width="17.846153846153847" height="93" fill="#C7E4F8"/><rect x="98.38461538461539" y="116.92857142857143" width="17.846153846153847" height="73.07142857142857" fill="#C7E4F8"/><text x="107.3076923076923" y="206" text-anchor="middle">14:00</text><rect x="122.23076923076923" y="136.85714285714286" width="17.846153846153847" height="53.142857142857146" fill="#C7E4F8"/><rect x="146.0769230769231" y="143.5" width="17.846153846153847" height="46.5" fill="#C7E4F8"/><text x="155.00000000000003" y="206" text-anchor="middle">16:00</text><rect x="169.92307692307693" y="123.57142857142857" width="17.846153846153847" height="66.42857142857143" fill="#C7E4F8"/><rect x="193.76923076923077" y="83.71428571428571" width="17.846153846153847" height="106.28571428571429" fill="#C7E4F8"/><text x="202.6923076923077" y="206" text-anchor="middle">18:00</text><rect x="217.6153846153846" y="30.571428571428584" width="17.846153846153847" height="159.42857142857142" fill="#1F6FB2"/><rect x="241.46153846153845" y="10.642857142857139" width="17.846153846153847" height="179.35714285714286" fill="#1F6FB2"/><text x="250.3846153846154" y="206" text-anchor="middle">20:00</text><rect x="265.3076923076923" y="63.78571428571429" width="17.846153846153847" height="126.21428571428571" fill="#C7E4F8"/><rect x="289.1538461538462" y="130.21428571428572" width="17.846153846153847" height="59.785714285714285" fill="#C7E4F8"/><text x="298.0769230769231" y="206" text-anchor="middle">22:00</text></svg></div>
+<div class="panel"><h3>Варто звернути увагу</h3><div style="display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.45">
+<div class="box">У п'ятницю й суботу з 19:00 до 21:00 доставка в середньому 52 хв. Потрібен ще один кур'єр.</div>
+<div class="box">Скасовано 23 замовлення (1,5%), найчастіша причина: клієнт не відповідає.</div></div></div>
+</div></div></div></div></body></html>
