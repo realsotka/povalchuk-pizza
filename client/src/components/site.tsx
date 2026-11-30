@@ -45,49 +45,85 @@ const navLinks = [
   { href: "/contacts", label: "Контакти" },
 ];
 
-export function Header() {
+function useScrolled(px = 24) {
+  const [v, setV] = useState(false);
+  useEffect(() => {
+    const on = () => setV(window.scrollY > px);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [px]);
+  return v;
+}
+
+function useGoToCategory() {
+  const [location, navigate] = useLocation();
+  return (id: CategoryId) => {
+    const go = () => document.getElementById(`cat-${id}`)?.scrollIntoView({ behavior: "smooth" });
+    if (location !== "/") { navigate("/"); setTimeout(go, 80); } else go();
+  };
+}
+
+/** Липка шапка: логотип, навігація, телефон, кошик + рядок категорій. */
+export function Header({ active }: { active?: CategoryId | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const scrolled = useScrolled();
+  const cart = useCart();
+  const goCat = useGoToCategory();
   return (
-    <header className="bg-white">
-      <div className="mx-auto flex max-w-[1280px] items-center gap-4 px-4 py-3 md:px-6 md:py-4">
+    <header className={`sticky top-0 z-40 border-b transition-colors duration-300 ${scrolled ? "border-[#D9E9F6] bg-white/90 backdrop-blur-md" : "border-transparent bg-white/70 backdrop-blur-sm"}`}>
+      <div className={`mx-auto flex max-w-[1280px] items-center gap-4 px-4 transition-[padding] duration-300 md:px-6 ${scrolled ? "py-2" : "py-3 md:py-4"}`}>
         <Link href="/" data-testid="link-home" className="shrink-0" aria-label="Povalchuk — на головну">
-          <Logo className="h-12 w-auto md:h-14" />
+          <Logo className={`w-auto transition-[height] duration-300 ${scrolled ? "h-10 md:h-11" : "h-12 md:h-14"}`} />
         </Link>
-        <nav className="ml-8 hidden items-center gap-6 lg:flex">
+        <nav className="ml-auto hidden items-center gap-1 lg:flex">
+          <button onClick={() => goCat("pizza")} data-testid="link-nav-menu" className="tab-line px-3 py-2 text-sm text-foreground/80 transition-colors hover:text-[#1F6FB2]">Меню</button>
           {navLinks.map((l) => (
             <Link key={l.href} href={l.href} data-testid={`link-nav-${l.href.slice(1)}`}
-              className="text-sm text-foreground/80 transition-colors hover:text-[#1F6FB2]">
+              className="tab-line px-3 py-2 text-sm text-foreground/80 transition-colors hover:text-[#1F6FB2]">
               {l.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto hidden items-center gap-8 md:flex">
-          <div className="text-right text-sm leading-tight">
-            <div className="text-muted-foreground">Без вихідних</div>
-            <div className="font-semibold tabular">{SITE.hours}</div>
-          </div>
-          <div className="text-right text-sm leading-tight">
-            <div className="text-muted-foreground">Доставка від <b className="text-foreground">{FREE_DELIVERY_FROM} грн</b></div>
-            <div className="font-semibold text-[#1F6FB2]">БЕЗКОШТОВНО</div>
-          </div>
-          <a href={SITE.phoneHref} data-testid="link-phone" className="text-right text-sm leading-tight">
-            <div className="text-muted-foreground">Замовлення за телефоном</div>
-            <div className="font-semibold tabular">{SITE.phone}</div>
-          </a>
-        </div>
-        <div className="ml-auto flex items-center gap-1 md:hidden">
+        <a href={SITE.phoneHref} data-testid="link-phone" className="ml-auto hidden items-center gap-2 text-sm font-medium tabular transition-colors hover:text-[#1F6FB2] md:flex lg:ml-6">
+          <Phone className="h-4 w-4" strokeWidth={1.75} />{SITE.phone}
+        </a>
+        <button onClick={() => cart.setOpen(true)} data-testid="button-cart"
+          className="btn-sweep btn-sweep-deep hidden items-center gap-2 border border-[#1F6FB2] px-4 py-2.5 text-sm font-semibold md:inline-flex">
+          <span key={cart.pulse} className={cart.pulse ? "pv-pop" : ""}><ShoppingBag className="h-4 w-4" strokeWidth={1.75} /></span>
+          Кошик · <span className="tabular" data-testid="text-cart-total">{uah(cart.subtotal)}</span>
+          <span className="sr-only" data-testid="text-cart-count">{cart.count}</span>
+        </button>
+        <div className="ml-auto flex items-center gap-1 md:ml-0 lg:hidden">
           <a href={SITE.phoneHref} aria-label="Подзвонити" data-testid="link-phone-mobile"
-            className="grid h-11 w-11 place-items-center rounded-full bg-muted text-foreground">
-            <Phone className="h-5 w-5" />
+            className="grid h-11 w-11 place-items-center text-foreground md:hidden">
+            <Phone className="h-5 w-5" strokeWidth={1.75} />
           </a>
           <button onClick={() => setMenuOpen(true)} aria-label="Меню" data-testid="button-menu"
-            className="grid h-11 w-11 place-items-center rounded-full text-foreground">
-            <Menu className="h-6 w-6" />
+            className="grid h-11 w-11 place-items-center text-foreground">
+            <Menu className="h-6 w-6" strokeWidth={1.75} />
           </button>
         </div>
-        <button onClick={() => setMenuOpen(true)} aria-label="Меню" className="hidden h-11 w-11 place-items-center rounded-full md:grid lg:hidden">
-          <Menu className="h-6 w-6" />
-        </button>
+      </div>
+      <div className="mx-auto max-w-[1280px] px-2 md:px-6">
+        <div className="no-scrollbar -mb-px flex items-center gap-1 overflow-x-auto">
+          {categories.map((c) => {
+            const Icon = catIcon[c.id];
+            const on = active === c.id;
+            return (
+              <button key={c.id} onClick={() => goCat(c.id)} data-testid={`button-cat-${c.id}`} data-on={on}
+                className={`tab-line flex shrink-0 items-center gap-2 px-3 py-2.5 text-[13px] font-medium transition-colors md:px-4 ${on ? "text-[#1F6FB2]" : "text-foreground/70 hover:text-[#1F6FB2]"}`}>
+                <Icon className="h-4 w-4" strokeWidth={1.6} />
+                {c.name}
+              </button>
+            );
+          })}
+          <span className="ml-auto hidden shrink-0 items-center gap-2 pr-1 text-xs text-muted-foreground md:flex">
+            <Clock className="h-3.5 w-3.5" strokeWidth={1.75} />Щодня {SITE.hours}
+            <span className="mx-2 h-3 w-px bg-border" />
+            <Truck className="h-3.5 w-3.5" strokeWidth={1.75} />Безкоштовно від {FREE_DELIVERY_FROM} грн
+          </span>
+        </div>
       </div>
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
         <SheetContent side="left" className="w-[300px]">
@@ -96,7 +132,7 @@ export function Header() {
           <nav className="flex flex-col gap-1">
             {navLinks.map((l) => (
               <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-medium hover:bg-muted">{l.label}</Link>
+                className="px-3 py-3 text-base font-medium hover:bg-muted">{l.label}</Link>
             ))}
           </nav>
           <div className="mt-8 space-y-3 border-t pt-6 text-sm">
@@ -107,49 +143,6 @@ export function Header() {
         </SheetContent>
       </Sheet>
     </header>
-  );
-}
-
-/** Липка панель категорій із віджетом кошика — як у референсі. */
-export function CategoryBar({ active }: { active?: CategoryId | null }) {
-  const cart = useCart();
-  const [location, navigate] = useLocation();
-  const go = (id: CategoryId) => {
-    if (location !== "/") {
-      navigate("/");
-      setTimeout(() => document.getElementById(`cat-${id}`)?.scrollIntoView({ behavior: "smooth" }), 80);
-    } else document.getElementById(`cat-${id}`)?.scrollIntoView({ behavior: "smooth" });
-  };
-  return (
-    <div className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto max-w-[1280px] px-2 py-2 md:px-6">
-        <div className="flex items-center gap-2 rounded-2xl bg-[#F1F7FD] p-1.5 md:p-2">
-          <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
-            {categories.map((c) => {
-              const Icon = catIcon[c.id];
-              const on = active === c.id;
-              return (
-                <button key={c.id} onClick={() => go(c.id)} data-testid={`button-cat-${c.id}`}
-                  className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors md:px-4 ${on ? "bg-white text-[#1F6FB2] shadow-sm" : "text-foreground/80 hover:text-[#1F6FB2]"}`}>
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
-                  {c.name}
-                </button>
-              );
-            })}
-          </div>
-          <button onClick={() => cart.setOpen(true)} data-testid="button-cart"
-            className="hidden shrink-0 items-center gap-3 rounded-xl bg-[#C7E4F8] py-1.5 pl-4 pr-1.5 md:flex">
-            <span className="text-left text-xs leading-tight">
-              <b className="block tabular" data-testid="text-cart-total">{uah(cart.subtotal)}</b>
-              <span className="text-foreground/70"><b className="tabular" data-testid="text-cart-count">{cart.count}</b> {plural(cart.count)}</span>
-            </span>
-            <span key={cart.pulse} className={`grid h-10 w-10 place-items-center rounded-lg bg-[#1E1E1E] text-white ${cart.pulse ? "pv-pop" : ""}`}>
-              <ShoppingBag className="h-5 w-5" strokeWidth={1.75} />
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -165,11 +158,11 @@ export function MobileCartButton() {
   if (cart.count === 0) return null;
   return (
     <button onClick={() => cart.setOpen(true)} data-testid="button-cart-mobile"
-      className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-between rounded-2xl bg-[#1E1E1E] px-5 py-3.5 text-white shadow-xl md:hidden">
+      className="fade-up fixed inset-x-4 bottom-4 z-40 flex items-center justify-between bg-[#1F6FB2] px-5 py-3.5 text-white shadow-xl md:hidden">
       <span className="flex items-center gap-3">
         <span key={cart.pulse} className="pv-pop relative">
           <ShoppingBag className="h-5 w-5" />
-          <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-[#76BCF3] px-1 text-[11px] font-bold text-[#1E1E1E]">{cart.count}</span>
+          <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[11px] font-bold text-[#1F6FB2]">{cart.count}</span>
         </span>
         <span className="font-semibold">Кошик</span>
       </span>

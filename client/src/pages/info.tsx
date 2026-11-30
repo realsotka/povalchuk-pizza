@@ -6,7 +6,7 @@ function Wrap({ title, kicker, children }: { title: string; kicker: string; chil
   return (
     <main className="mx-auto max-w-[1280px] px-4 py-10 md:px-6 md:py-14">
       <p className="text-sm font-semibold uppercase tracking-wider text-[#1F6FB2]">{kicker}</p>
-      <h1 className="mt-2 font-display text-4xl font-bold md:text-5xl">{title}</h1>
+      <h1 className="mt-2 font-display text-5xl md:text-6xl">{title}</h1>
       <div className="mt-10">{children}</div>
     </main>
   );
@@ -38,7 +38,7 @@ export function Delivery() {
     <Wrap kicker="Клієнтам" title="Доставка та оплата">
       <div className="grid gap-4 sm:grid-cols-2">
         {cards.map(({ Icon, t, d }) => (
-          <div key={t} className="rounded-3xl bg-[#F1F7FD] p-7">
+          <div key={t} className="rounded-3xl bg-white p-7 shadow-card">
             <Icon className="h-8 w-8 text-[#1F6FB2]" strokeWidth={1.5} />
             <h2 className="mt-4 text-xl font-bold">{t}</h2>
             <p className="mt-2 text-foreground/75">{d}</p>
@@ -60,7 +60,7 @@ export function Contacts() {
     <Wrap kicker="Контакти" title="Ми на зв'язку">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map(({ Icon, t, d, href }) => (
-          <div key={t} className="rounded-3xl border p-6">
+          <div key={t} className="bg-white p-6 shadow-card">
             <Icon className="h-6 w-6 text-[#1F6FB2]" strokeWidth={1.75} />
             <div className="mt-4 text-sm text-muted-foreground">{t}</div>
             {href ? <a href={href} className="mt-1 block font-semibold">{d}</a> : <div className="mt-1 font-semibold">{d}</div>}

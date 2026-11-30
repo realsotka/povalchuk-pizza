@@ -19,12 +19,12 @@ const badgeMap = {
 export function Stepper({ qty, onChange, size = "md", testid }: { qty: number; onChange: (n: number) => void; size?: "sm" | "md"; testid?: string }) {
   const s = size === "sm" ? "h-8 w-8" : "h-10 w-10";
   return (
-    <div className="inline-flex items-center rounded-full bg-[#F1F7FD]">
-      <button aria-label="Менше" onClick={() => onChange(qty - 1)} data-testid={`${testid}-minus`} className={`${s} grid place-items-center rounded-full hover:bg-[#C7E4F8]`}>
+    <div className="inline-flex items-center border border-[#C7E4F8] bg-white">
+      <button aria-label="Менше" onClick={() => onChange(qty - 1)} data-testid={`${testid}-minus`} className={`${s} grid place-items-center rounded-full transition-colors hover:bg-[#EAF4FD]`}>
         <Minus className="h-4 w-4" />
       </button>
       <span className="min-w-6 text-center text-sm font-semibold tabular" data-testid={`${testid}-qty`}>{qty}</span>
-      <button aria-label="Більше" onClick={() => onChange(qty + 1)} data-testid={`${testid}-plus`} className={`${s} grid place-items-center rounded-full hover:bg-[#C7E4F8]`}>
+      <button aria-label="Більше" onClick={() => onChange(qty + 1)} data-testid={`${testid}-plus`} className={`${s} grid place-items-center rounded-full transition-colors hover:bg-[#EAF4FD]`}>
         <Plus className="h-4 w-4" />
       </button>
     </div>
@@ -36,34 +36,34 @@ export function ProductCard({ p, onChoose }: { p: Product; onChoose: (p: Product
   const qty = p.variants ? 0 : cart.qtyOf(p.id);
   const b = p.badge ? badgeMap[p.badge] : null;
   return (
-    <article className="group flex flex-col" data-testid={`card-product-${p.id}`}>
-      <button onClick={() => onChoose(p)} className="relative mx-auto block aspect-square w-full max-w-[290px] overflow-hidden rounded-3xl bg-white min-[420px]:max-w-none" aria-label={p.name}>
+    <article className="p-card group flex w-full flex-col bg-white p-4 shadow-card hover:shadow-card-hover md:p-5" data-testid={`card-product-${p.id}`}>
+      <button onClick={() => onChoose(p)} className="relative mx-auto block aspect-square w-full max-w-[290px] min-[420px]:max-w-none" aria-label={p.name}>
         <img src={imgSrc(p.image)} alt={p.name} loading="lazy" width={640} height={640}
-          className="h-full w-full object-contain p-3 transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:rotate-[2deg]" />
+          className="p-img h-full w-full object-contain" />
         {b && (
-          <span className={`absolute left-3 top-3 inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${b.cls}`}>
-            <b.Icon className="h-3.5 w-3.5" />{b.label}
+          <span className={`absolute left-0 top-0 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${b.cls}`}>
+            <b.Icon className="h-3 w-3" />{b.label}
           </span>
         )}
       </button>
-      <h3 className="mt-3 text-lg font-bold leading-snug">{p.name}</h3>
-      <p className="mt-1 line-clamp-3 text-sm text-muted-foreground">{p.description}</p>
-      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+      <h3 className="mt-4 text-[17px] font-semibold leading-snug">{p.name}</h3>
+      <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{p.description}</p>
+      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
         <div className="leading-tight">
-          <div className="text-xl font-bold tabular" data-testid={`text-price-${p.id}`}>{p.variants ? "від " : ""}{uah(minPrice(p))}</div>
-          <div className="text-xs text-muted-foreground">{p.variants ? p.variants.map((v) => v.label).join(" / ") : p.weight}</div>
+          <div className="text-lg font-semibold tabular" data-testid={`text-price-${p.id}`}>{p.variants ? "від " : ""}{uah(minPrice(p))}</div>
+          <div className="mt-0.5 text-xs text-muted-foreground">{p.variants ? p.variants.map((v) => v.label).join(" / ") : p.weight}</div>
         </div>
         {p.variants ? (
           <button onClick={() => onChoose(p)} data-testid={`button-choose-${p.id}`}
-            className="rounded-full border-2 border-[#76BCF3] px-6 py-2.5 text-sm font-semibold transition-colors hover:bg-[#76BCF3]">
-            Обрати
+            className="btn-sweep btn-sweep-deep border border-[#1F6FB2] px-5 py-2.5 text-sm font-semibold">
+            Додати
           </button>
         ) : qty > 0 ? (
           <Stepper qty={qty} onChange={(n) => cart.setQty(lineKey(p.id), n)} testid={`stepper-${p.id}`} />
         ) : (
           <button onClick={() => cart.add(p.id)} data-testid={`button-add-${p.id}`}
-            className="inline-flex items-center gap-2 rounded-full bg-[#1E1E1E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black">
-            Замовити <ShoppingBag className="h-4 w-4" />
+            className="btn-sweep btn-sweep-deep border border-[#1F6FB2] px-5 py-2.5 text-sm font-semibold">
+            Додати
           </button>
         )}
       </div>
@@ -87,7 +87,7 @@ export function ProductDialog({ p, onClose }: { p: Product | null; onClose: () =
                 className={`aspect-square w-full max-w-[340px] object-contain transition-transform duration-500 ${v?.id === "40" ? "scale-100" : p.variants ? "scale-[.86]" : ""}`} />
             </div>
             <div className="flex flex-col p-6 md:p-8">
-              <DialogTitle className="font-display text-2xl font-bold">{p.name}</DialogTitle>
+              <DialogTitle className="font-display text-3xl">{p.name}</DialogTitle>
               <DialogDescription className="mt-2 text-sm text-muted-foreground">{p.description}</DialogDescription>
               <div className="mt-1 text-xs text-muted-foreground">{v ? v.weight : p.weight}</div>
               {p.variants && (
@@ -109,7 +109,7 @@ export function ProductDialog({ p, onClose }: { p: Product | null; onClose: () =
               </div>
               <button data-testid="button-dialog-add"
                 onClick={() => { cart.add(p.id, v?.id, qty); onClose(); setVariant(undefined); setQty(1); }}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1E1E1E] py-3.5 font-semibold text-white hover:bg-black">
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1F6FB2] py-4 font-semibold text-white transition-colors hover:bg-[#185A91]">
                 Додати в кошик <ShoppingBag className="h-4 w-4" />
               </button>
             </div>
@@ -186,7 +186,7 @@ export function CartSheet() {
           {step === "checkout" && (
             <button onClick={() => setStep("cart")} aria-label="Назад" data-testid="button-back-cart" className="grid h-9 w-9 place-items-center rounded-full hover:bg-muted"><ArrowLeft className="h-5 w-5" /></button>
           )}
-          <SheetTitle className="font-display text-xl font-bold">
+          <SheetTitle className="font-display text-2xl">
             {step === "cart" ? "Кошик" : step === "checkout" ? "Оформлення замовлення" : "Дякуємо!"}
           </SheetTitle>
           <button onClick={() => close(false)} aria-label="Закрити" data-testid="button-close-cart" className="ml-auto grid h-9 w-9 place-items-center rounded-full hover:bg-muted"><X className="h-5 w-5" /></button>
@@ -229,8 +229,8 @@ export function CartSheet() {
               {left > 0 ? (
                 <div className="mb-4">
                   <div className="text-sm">Ще <b className="tabular">{uah(left)}</b> до безкоштовної доставки</div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#C7E4F8]">
-                    <div className="h-full rounded-full bg-[#1E1E1E] transition-all" style={{ width: `${Math.min(100, (cart.subtotal / FREE_DELIVERY_FROM) * 100)}%` }} />
+                  <div className="mt-2 h-1 overflow-hidden bg-[#C7E4F8]">
+                    <div className="h-full bg-[#1F6FB2] transition-all duration-500" style={{ width: `${Math.min(100, (cart.subtotal / FREE_DELIVERY_FROM) * 100)}%` }} />
                   </div>
                 </div>
               ) : (
@@ -241,7 +241,7 @@ export function CartSheet() {
                 <span className="text-2xl font-bold tabular" data-testid="text-sheet-subtotal">{uah(cart.subtotal)}</span>
               </div>
               <button onClick={() => setStep("checkout")} data-testid="button-checkout"
-                className="mt-4 w-full rounded-full bg-[#1E1E1E] py-3.5 font-semibold text-white hover:bg-black">
+                className="mt-4 w-full rounded-full bg-[#1F6FB2] py-4 font-semibold text-white transition-colors hover:bg-[#185A91]">
                 Оформити замовлення
               </button>
             </div>
@@ -281,7 +281,7 @@ export function CartSheet() {
                 <div className="flex flex-wrap gap-2">
                   {[["asap", "Якнайшвидше"], ["time", "На певний час"]].map(([k, l]) => (
                     <button type="button" key={k} onClick={() => set("when", k)} data-testid={`button-when-${k}`}
-                      className={`rounded-full border-2 px-4 py-2 text-sm font-medium ${f.when === k ? "border-[#76BCF3] bg-[#F1F7FD]" : "border-border"}`}>{l}</button>
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${f.when === k ? "border-[#1F6FB2] bg-[#EAF4FD] text-[#1F6FB2]" : "border-border"}`}>{l}</button>
                   ))}
                   {f.when === "time" && (
                     <select className={`${fieldCls} mt-1`} value={f.time} onChange={(e) => set("time", e.target.value)} data-testid="select-time">
@@ -296,7 +296,7 @@ export function CartSheet() {
                 <div className="flex flex-wrap gap-2">
                   {[["cash", "Готівкою"], ["card", f.deliveryType === "delivery" ? "Карткою кур'єру" : "Карткою на касі"]].map(([k, l]) => (
                     <button type="button" key={k} onClick={() => set("paymentMethod", k)} data-testid={`button-pay-${k}`}
-                      className={`rounded-full border-2 px-4 py-2 text-sm font-medium ${f.paymentMethod === k ? "border-[#76BCF3] bg-[#F1F7FD]" : "border-border"}`}>{l}</button>
+                      className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${f.paymentMethod === k ? "border-[#1F6FB2] bg-[#EAF4FD] text-[#1F6FB2]" : "border-border"}`}>{l}</button>
                   ))}
                 </div>
               </fieldset>
@@ -310,7 +310,7 @@ export function CartSheet() {
               </div>
               {error && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700" role="alert" data-testid="text-error">{error}</p>}
               <button type="submit" disabled={mut.isPending} data-testid="button-submit-order"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1E1E1E] py-3.5 font-semibold text-white hover:bg-black disabled:opacity-60">
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1F6FB2] py-4 font-semibold text-white transition-colors hover:bg-[#185A91] disabled:opacity-60">
                 {mut.isPending && <Loader2 className="h-4 w-4 animate-spin" />}Підтвердити замовлення
               </button>
             </div>
@@ -320,10 +320,10 @@ export function CartSheet() {
         {step === "done" && order && (
           <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
             <div className="grid h-20 w-20 place-items-center rounded-full bg-[#C7E4F8]"><CheckCircle2 className="h-10 w-10 text-[#1F6FB2]" /></div>
-            <h3 className="mt-5 font-display text-2xl font-bold" data-testid="text-order-number">Замовлення №{order.id} прийнято</h3>
+            <h3 className="mt-5 font-display text-3xl" data-testid="text-order-number">Замовлення №{order.id} прийнято</h3>
             <p className="mt-2 text-sm text-muted-foreground">Менеджер зателефонує вам найближчим часом для підтвердження. Сума: <b className="text-foreground">{uah(order.total)}</b></p>
             <Link href={`/order/${order.id}`} onClick={() => close(false)} data-testid="link-track-order"
-              className="mt-6 rounded-full bg-[#1E1E1E] px-6 py-3 text-sm font-semibold text-white">Відстежити замовлення</Link>
+              className="mt-6 rounded-full bg-[#1F6FB2] px-6 py-3 text-sm font-semibold text-white">Відстежити замовлення</Link>
             <button onClick={() => close(false)} className="mt-3 text-sm font-medium text-[#1F6FB2]">Повернутися до меню</button>
           </div>
         )}

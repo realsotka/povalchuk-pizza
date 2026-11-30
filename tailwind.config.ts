@@ -6,10 +6,8 @@ export default {
   theme: {
     extend: {
       borderRadius: {
-        lg: ".5625rem", /* 9px */
-        md: ".375rem", /* 6px */
-        xs: ".1875rem", /* 3px */
-        sm: ".25rem", /* 4px */
+        none: "0px", xs: "0px", sm: "0px", DEFAULT: "0px", md: "0px", lg: "0px",
+        xl: "0px", "2xl": "0px", "3xl": "0px", full: "0px",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
@@ -100,6 +98,7 @@ export default {
         },
       },
       fontFamily: {
+        display: ["'Playfair Display'", "Georgia", "serif"],
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],

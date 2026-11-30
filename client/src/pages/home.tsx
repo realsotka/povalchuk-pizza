@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useState } from "react";
 import { categories, products, FREE_DELIVERY_FROM, type CategoryId, type Product } from "@shared/menu";
 import { ProductCard, ProductDialog } from "@/components/shop";
 import { catIcon } from "@/components/site";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ChefHat, Leaf, MapPin, Timer, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChefHat, Leaf, MapPin, Timer, ArrowRight } from "lucide-react";
+import { Reveal, FishPattern } from "@/components/motion";
 
 type Promo = { img: string; kicker: string; title: string; big: string; small?: string; details: string[]; pos: string };
 const promos: Promo[] = [
@@ -36,61 +36,98 @@ const promos: Promo[] = [
   },
 ];
 
+let firstLoad = true;
+
 function Hero() {
-  const [ref, api] = useEmblaCarousel({ loop: true });
-  const [idx, setIdx] = useState(0);
-  const [open, setOpen] = useState<Promo | null>(null);
-  useEffect(() => {
-    if (!api) return;
-    const on = () => setIdx(api.selectedScrollSnap());
-    api.on("select", on);
-    const t = setInterval(() => api.scrollNext(), 6500);
-    return () => { clearInterval(t); api.off("select", on); };
-  }, [api]);
-  const prev = useCallback(() => api?.scrollPrev(), [api]);
-  const next = useCallback(() => api?.scrollNext(), [api]);
+  const [B] = useState(() => (firstLoad ? 2100 : 0));
+  useEffect(() => { firstLoad = false; }, []);
+  const toMenu = () => document.getElementById("cat-pizza")?.scrollIntoView({ behavior: "smooth" });
+  const toPromos = () => document.getElementById("promos")?.scrollIntoView({ behavior: "smooth" });
   return (
-    <section className="mx-auto max-w-[1280px] px-4 pt-3 md:px-6" aria-label="Акції">
-      <div className="relative">
-        <div className="overflow-hidden rounded-[28px]" ref={ref}>
-          <div className="flex">
-            {promos.map((p, i) => (
-              <div key={p.img} className="relative min-w-0 flex-[0_0_100%]" data-testid={`slide-promo-${i}`}>
-                <img src={`./img/${p.img}.webp`} alt="" className={`h-[420px] w-full object-cover md:h-[440px] ${p.pos}`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/40 to-transparent md:bg-gradient-to-r md:from-white/90 md:via-white/40 md:to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 md:inset-y-0 md:left-0 md:right-auto md:flex md:max-w-[520px] md:flex-col md:justify-center md:p-14">
-                  <span className="inline-flex w-fit rounded-full bg-[#1E1E1E] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">{p.kicker}</span>
-                  <h2 className="mt-3 font-display text-3xl font-bold leading-[1.05] md:text-5xl">{p.title}</h2>
-                  <div className="mt-2 flex items-baseline gap-3 md:mt-4">
-                    <span className="font-display text-5xl font-extrabold text-[#1F6FB2] md:text-7xl">{p.big}</span>
-                    {p.small && <span className="text-sm font-medium text-foreground/70 md:text-base">{p.small}</span>}
-                  </div>
-                  <button onClick={() => setOpen(p)} data-testid={`button-promo-${i}`}
-                    className="mt-4 w-fit rounded-full bg-[#1E1E1E] px-7 py-3.5 text-sm font-semibold uppercase tracking-wider text-white hover:bg-black md:mt-7">
-                    Дізнатися деталі
-                  </button>
-                </div>
-              </div>
+    <section className="relative overflow-hidden" aria-label="Головна">
+      <FishPattern opacity={0.16} size={150} />
+      <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-4 pb-16 pt-10 md:grid-cols-[1fr_1.05fr] md:gap-8 md:px-6 md:pb-24 md:pt-16">
+        <div className="order-2 md:order-1">
+          <p className="fade-up text-xs font-semibold uppercase tracking-[0.2em] text-[#1F6FB2]" style={{ ["--d" as string]: `${B + 200}ms` }}>Піцерія · Житомир</p>
+          <h1 className="mt-4 font-display text-[44px] leading-[1.04] text-[#1E1E1E] sm:text-[56px] lg:text-[76px]">
+            {["Піца, яку", "хочеться", "повторити"].map((l, i) => (
+              <span key={l} className="line-mask"><span style={{ ["--d" as string]: `${B + 250 + i * 120}ms` }}>{l}</span></span>
             ))}
+          </h1>
+          <p className="fade-up mt-5 max-w-md text-lg text-muted-foreground" style={{ ["--d" as string]: `${B + 650}ms` }}>
+            Тісто 48 годин, печемо при 400°. Привеземо гарячою до 60 хвилин.
+          </p>
+          <div className="fade-up mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: `${B + 800}ms` }}>
+            <button onClick={toMenu} data-testid="button-hero-order"
+              className="group inline-flex items-center gap-3 bg-[#76BCF3] px-8 py-4 text-[15px] font-semibold text-[#1E1E1E] transition-colors hover:bg-[#5FAEEC]">
+              Замовити <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+            <button onClick={toPromos} data-testid="button-hero-promos"
+              className="btn-sweep btn-sweep-deep border border-[#1F6FB2] px-6 py-4 text-[15px] font-semibold">
+              Акції тижня
+            </button>
+          </div>
+          <dl className="fade-up mt-12 grid max-w-md grid-cols-3 border-t border-[#D9E9F6] pt-6" style={{ ["--d" as string]: `${B + 950}ms` }}>
+            {[["48 год", "дозрівання тіста"], ["60 хв", "доставка"], ["500 грн", "безкоштовно від"]].map(([a, b]) => (
+              <div key={a}><dt className="font-display text-2xl text-[#1E1E1E] md:text-[28px]">{a}</dt><dd className="mt-1 text-xs text-muted-foreground">{b}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div className="relative order-1 md:order-2">
+          <div className="block-in absolute inset-y-[4%] left-[22%] right-0 bg-[#C7E4F8]/80" style={{ ["--d" as string]: `${B + 100}ms` }} />
+          <div className="hero-pizza-in relative ml-auto mr-[2%] aspect-square w-[84%]" style={{ ["--d" as string]: `${B + 250}ms` }}>
+            <img src="./img/pizza-seafood.webp" alt="Піца з морепродуктами" width={640} height={640} className="spin-slow h-full w-full object-contain drop-shadow-[0_30px_40px_rgba(31,111,178,0.25)]" />
+          </div>
+          <div className="float-y absolute bottom-[4%] left-0 hidden bg-white px-5 py-4 shadow-card sm:block md:left-[2%]">
+            <div className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Новинка</div>
+            <div className="mt-1 font-semibold">Морська колекція</div>
+            <div className="text-sm text-[#1F6FB2]">−15% на перше замовлення</div>
           </div>
         </div>
-        <button onClick={prev} aria-label="Попередній слайд" className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow md:grid lg:-left-5"><ChevronLeft className="h-5 w-5" /></button>
-        <button onClick={next} aria-label="Наступний слайд" className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow md:grid lg:-right-5"><ChevronRight className="h-5 w-5" /></button>
-        <div className="absolute bottom-4 right-5 flex gap-1.5 md:bottom-6 md:right-8">
-          {promos.map((_, i) => (
-            <button key={i} aria-label={`Слайд ${i + 1}`} onClick={() => api?.scrollTo(i)}
-              className={`h-2 rounded-full transition-all ${i === idx ? "w-7 bg-[#1E1E1E]" : "w-2 bg-[#1E1E1E]/30"}`} />
-          ))}
+      </div>
+    </section>
+  );
+}
+
+function Promos() {
+  const [open, setOpen] = useState<Promo | null>(null);
+  return (
+    <section id="promos" className="mx-auto max-w-[1280px] px-4 md:px-6" aria-labelledby="h-promos">
+      <Reveal className="mb-8 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1F6FB2]">Акції</p>
+          <h2 id="h-promos" className="mt-2 font-display text-4xl md:text-5xl">Вигідні пропозиції</h2>
         </div>
+      </Reveal>
+      <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        {promos.map((p, i) => (
+          <Reveal key={p.img} delay={i * 110} as="article" className="p-card group flex w-[82%] shrink-0 snap-start flex-col bg-white shadow-card hover:shadow-card-hover md:w-auto" data-testid={`card-promo-${i}`}>
+            <div className="relative aspect-[16/9] overflow-hidden">
+              <img src={`./img/${p.img}.webp`} alt="" loading="lazy" className={`h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105 ${p.pos}`} />
+              <span className="absolute left-0 top-4 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]">{p.kicker}</span>
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <div className="flex items-baseline gap-3">
+                <span className="font-display text-4xl text-[#1F6FB2]">{p.big}</span>
+                {p.small && <span className="text-sm text-muted-foreground">{p.small}</span>}
+              </div>
+              <h3 className="mt-2 text-lg font-semibold">{p.title}</h3>
+              <button onClick={() => setOpen(p)} data-testid={`button-promo-${i}`}
+                className="mt-5 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#1F6FB2]">
+                Детальніше <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+            </div>
+          </Reveal>
+        ))}
       </div>
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="max-w-lg rounded-3xl sm:rounded-3xl">
+        <DialogContent className="max-w-lg">
           {open && (
             <>
-              <DialogTitle className="font-display text-2xl font-bold">{open.title}</DialogTitle>
+              <DialogTitle className="font-display text-3xl">{open.title}</DialogTitle>
               <DialogDescription asChild>
                 <ul className="mt-2 space-y-3 text-[15px] text-foreground/80">
-                  {open.details.map((d) => <li key={d} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#76BCF3]" />{d}</li>)}
+                  {open.details.map((d) => <li key={d} className="flex gap-3"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#76BCF3]" />{d}</li>)}
                 </ul>
               </DialogDescription>
             </>
@@ -110,14 +147,20 @@ const features = [
 
 function Features() {
   return (
-    <section className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-4 gap-y-8 px-4 py-14 md:grid-cols-4 md:px-6 md:py-16">
-      {features.map(({ Icon, t, d }) => (
-        <div key={t} className="flex flex-col items-center text-center">
-          <div className="grid h-16 w-16 place-items-center rounded-full bg-[#F1F7FD]"><Icon className="h-7 w-7 text-[#1F6FB2]" strokeWidth={1.5} /></div>
-          <h3 className="mt-4 text-[15px] font-bold md:text-base">{t}</h3>
-          <p className="mt-1.5 max-w-[240px] text-xs text-muted-foreground md:text-sm">{d}</p>
-        </div>
-      ))}
+    <section className="mx-auto max-w-[1280px] px-4 py-16 md:px-6 md:py-24">
+      <div className="grid grid-cols-1 border-y border-[#D9E9F6] sm:grid-cols-2 lg:grid-cols-4">
+        {features.map(({ Icon, t, d }, i) => (
+          <Reveal key={t} delay={i * 90} className={`group flex gap-4 px-2 py-8 sm:px-6 ${i > 0 ? "border-t border-[#D9E9F6] sm:border-t-0" : ""} ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""} border-[#D9E9F6]`}>
+            <div className="grid h-12 w-12 shrink-0 place-items-center bg-white shadow-card transition-transform duration-500 group-hover:-translate-y-1">
+              <Icon className="h-6 w-6 text-[#1F6FB2]" strokeWidth={1.5} />
+            </div>
+            <div>
+              <h3 className="text-[15px] font-semibold">{t}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
@@ -139,21 +182,22 @@ export default function Home({ onActive }: { onActive: (c: CategoryId | null) =>
   return (
     <>
       <Hero />
+      <Promos />
       <Features />
-      <div className="mx-auto max-w-[1280px] space-y-16 px-4 md:space-y-20 md:px-6">
+      <div className="mx-auto max-w-[1280px] space-y-20 px-4 md:space-y-28 md:px-6">
         {categories.map((c) => {
           const Icon = catIcon[c.id];
           const items = products.filter((p) => p.category === c.id);
           return (
             <section key={c.id} id={`cat-${c.id}`} aria-labelledby={`h-${c.id}`}>
-              <div className="mb-6 flex flex-col gap-2 md:mb-8 md:flex-row md:items-center md:gap-5">
-                <h2 id={`h-${c.id}`} className="flex items-center gap-3 font-display text-3xl font-bold md:text-4xl">
-                  <Icon className="h-8 w-8 text-[#76BCF3]" strokeWidth={1.75} />{c.name}
+              <Reveal className="mb-8 flex flex-col gap-2 border-b border-[#D9E9F6] pb-5 md:mb-10 md:flex-row md:items-end md:justify-between">
+                <h2 id={`h-${c.id}`} className="flex items-center gap-4 font-display text-4xl md:text-5xl">
+                  <Icon className="h-7 w-7 text-[#76BCF3]" strokeWidth={1.5} />{c.name}
                 </h2>
                 <p className="text-sm text-muted-foreground">{c.tagline}</p>
-              </div>
-              <div className="grid grid-cols-1 gap-x-6 gap-y-10 min-[420px]:grid-cols-2 lg:grid-cols-4">
-                {items.map((p) => <ProductCard key={p.id} p={p} onChoose={setChosen} />)}
+              </Reveal>
+              <div className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+                {items.map((p, i) => <Reveal key={p.id} delay={(i % 4) * 90} className="flex"><ProductCard p={p} onChoose={setChosen} /></Reveal>)}
               </div>
             </section>
           );

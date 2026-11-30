@@ -6,7 +6,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/lib/cart";
-import { Preloader, Header, CategoryBar, Footer, MobileCartButton } from "@/components/site";
+import { Preloader, Header, Footer, MobileCartButton } from "@/components/site";
 import { CartSheet } from "@/components/shop";
 import Home from "@/pages/home";
 import OrderPage from "@/pages/order";
@@ -25,8 +25,7 @@ function Shell() {
   return (
     <div className="min-h-screen pb-20 md:pb-0">
       <ScrollTop />
-      <Header />
-      <CategoryBar active={active} />
+      <Header active={active} />
       <Switch>
         <Route path="/">{() => <Home onActive={setActive} />}</Route>
         <Route path="/order/:id" component={OrderPage} />

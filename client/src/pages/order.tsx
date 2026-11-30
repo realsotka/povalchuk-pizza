@@ -23,14 +23,14 @@ export default function OrderPage() {
       {q.isLoading ? (
         <div className="space-y-4"><div className="h-9 w-64 animate-pulse rounded-xl bg-muted" /><div className="h-40 animate-pulse rounded-3xl bg-muted" /></div>
       ) : q.isError || !q.data ? (
-        <div className="rounded-3xl bg-[#F1F7FD] p-10 text-center">
-          <h1 className="font-display text-2xl font-bold">Замовлення не знайдено</h1>
+        <div className="bg-white p-10 shadow-card text-center">
+          <h1 className="font-display text-3xl">Замовлення не знайдено</h1>
           <Link href="/" className="mt-4 inline-block font-semibold text-[#1F6FB2]">До меню</Link>
         </div>
       ) : (
         <>
           <p className="text-sm text-muted-foreground">Статус оновлюється автоматично</p>
-          <h1 className="mt-1 font-display text-3xl font-bold md:text-4xl" data-testid="text-order-title">Замовлення №{q.data.id}</h1>
+          <h1 className="mt-1 font-display text-4xl md:text-5xl" data-testid="text-order-title">Замовлення №{q.data.id}</h1>
           {q.data.status === "cancelled" ? (
             <div className="mt-8 flex items-center gap-3 rounded-3xl bg-red-50 p-6 text-red-800"><XCircle className="h-6 w-6" />Замовлення скасовано. Якщо це помилка — зателефонуйте нам: {SITE.phone}</div>
           ) : (
@@ -48,7 +48,7 @@ export default function OrderPage() {
               })}
             </ol>
           )}
-          <div className="mt-10 rounded-3xl border p-6">
+          <div className="mt-10 bg-white p-6 shadow-card">
             <h2 className="mb-3 font-bold">Склад замовлення</h2>
             <ul className="divide-y text-sm">
               {q.data.items.map((it, i) => (
